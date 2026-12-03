@@ -27,3 +27,16 @@ func TestSleepWindow(t *testing.T) {
 		t.Errorf("plainTitle: %q", plainTitle("Workout 💪🏽 at the gym"))
 	}
 }
+
+func TestBedroomStaysOnOvernight(t *testing.T) {
+	if got := sleepFor(&Config{Style: "bedroom"}); got != (SleepConfig{}) {
+		t.Errorf("bedroom with no sleep set: got %+v, want no window", got)
+	}
+	if got := sleepFor(&Config{Style: "kitchen"}); got != defaultSleep() {
+		t.Errorf("kitchen with no sleep set: got %+v, want the default", got)
+	}
+	set := SleepConfig{From: "02:00", To: "06:00"}
+	if got := sleepFor(&Config{Style: "bedroom", Sleep: &set}); got != set {
+		t.Errorf("bedroom with sleep set: got %+v, want %+v", got, set)
+	}
+}

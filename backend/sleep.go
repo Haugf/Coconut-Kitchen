@@ -23,6 +23,19 @@ type SleepConfig struct {
 
 func defaultSleep() SleepConfig { return SleepConfig{From: "01:00", To: "06:30"} }
 
+// sleepFor is the window in force: the one in config.json if set, else
+// none on the bedroom page (it's the clock, so it stays on, dimmed, all
+// night), else the default.
+func sleepFor(cfg *Config) SleepConfig {
+	if cfg.Sleep != nil {
+		return *cfg.Sleep
+	}
+	if cfg.Style == "bedroom" {
+		return SleepConfig{}
+	}
+	return defaultSleep()
+}
+
 type sleeper struct {
 	cfg SleepConfig
 	off bool // what we last told the display

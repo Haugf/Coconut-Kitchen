@@ -1,0 +1,132 @@
+/*
+  The bedroom page. Black ground so the room stays dark; cream type by day,
+  a dim warm red from 10 pm. The design is 1280x720 and the stage is
+  scaled to the window in Bedroom.tsx.
+
+  The Manhattan advent calendar is CSS 3D: felt panels (a woven texture
+  of two gradients), cotton snow, and a few things that move, all as
+  transforms or opacity so the Pi only composites.
+*/
+.bedroom {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #050608;
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+  --ink: #F4F1EA;
+  --soft: #B8C0D8;
+  --label: #8E97B5;
+  --moon-lit: #EFE8D2;
+  --track: #2A2E3E;
+  --fill: #FFD36E;
+  --caption: #C9B08E;
+}
+.bedroom.is-night {
+  --ink: #C27258;
+  --soft: #A86450;
+  --label: #A86450;
+  --moon-lit: #9A6A55;
+  --track: #2A1A16;
+  --fill: #7A4A3A;
+  --caption: #A86450;
+}
+.mirror-page:has(.bedroom) > .message { display: none; }
+
+.bd-stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+.bd-stage p, .bd-stage h2 { margin: 0; }
+.bd-ink { color: var(--ink); }
+.bd-soft { color: var(--soft); }
+.bd-label { color: var(--label); font-size: 14px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; }
+
+.bd-left { position: absolute; left: 72px; top: 44px; width: 560px; }
+.bd-clock { font-size: 180px; font-weight: 500; line-height: 1; letter-spacing: -4px; font-variant-numeric: tabular-nums; }
+.bd-date { font-size: 30px; margin-top: 10px; }
+.bd-weather { font-size: 24px; margin-top: 12px; }
+.bd-section { margin-top: 44px; }
+.bd-section + .bd-section { margin-top: 36px; }
+.bd-row { display: flex; align-items: baseline; gap: 18px; margin-top: 12px; }
+.bd-when { width: 96px; flex: none; font-size: 20px; }
+.bd-what { font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+.bd-who { font-size: 14px; letter-spacing: 1px; text-transform: none; white-space: nowrap; }
+.bd-music .bd-label { max-width: 520px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-song { font-size: 28px; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 520px; }
+.bd-artist { font-size: 20px; margin-top: 2px; }
+.bd-progress { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.bd-track { position: relative; width: 260px; height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
+.bd-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--fill); }
+.bd-time { font-size: 15px; letter-spacing: 1px; text-transform: none; }
+
+.bd-right { position: absolute; right: 56px; top: 50px; width: 360px; display: flex; flex-direction: column; align-items: flex-end; gap: 26px; text-align: right; }
+.bd-moon { display: flex; align-items: center; gap: 18px; }
+.bd-moon-name { font-size: 22px; margin-top: 4px; }
+.bd-moon-dark { fill: #1C1E28; }
+.bd-moon-lit { fill: var(--moon-lit); }
+.bd-note-text { font-size: 22px; line-height: 1.4; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.bd-city { position: absolute; left: 706px; top: 262px; width: 500px; height: 440px; }
+.is-night .bd-city { filter: brightness(.42) saturate(.7); }
+.bd-caption {
+  position: absolute; left: 0; right: 0; bottom: 4px; text-align: center;
+  font-family: 'Mountains of Christmas', serif; font-weight: 700; font-size: 26px; color: var(--caption);
+}
+
+/* The 3D city */
+@keyframes bd-sway { from { transform: rotateX(-10deg) rotateY(-22deg) scale(.5); } to { transform: rotateX(-10deg) rotateY(18deg) scale(.5); } }
+@keyframes bd-breathe { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes bd-hop { 0%, 55%, 100% { transform: translateY(0); } 72% { transform: translateY(-14px); } }
+@keyframes bd-ride { from { transform: translateX(-780px); } to { transform: translateX(780px); } }
+@keyframes bd-rideBack { from { transform: translateX(720px); } to { transform: translateX(-720px); } }
+
+.bd-sky { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 50% 32%; }
+.bd-scene { position: absolute; left: 250px; top: 300px; width: 0; height: 0; transform-style: preserve-3d; animation: bd-sway 18s ease-in-out infinite alternate; }
+.bd-mover, .bd-drawer, .bd-gift, .bd-hop, .bd-cw, .bd-cell { transform-style: preserve-3d; }
+.bd-mover { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.bd-glow { animation: bd-breathe 2.4s ease-in-out infinite; }
+.bd-hop { animation: bd-hop 2.4s ease-in-out infinite; }
+.is-still .bd-scene, .is-still .bd-mover, .is-still .bd-glow, .is-still .bd-hop { animation-play-state: paused; }
+
+.bd-pc { position: absolute; }
+.bd-felt { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.08) 0 2px, transparent 2px 5px); }
+.bd-stitch { outline: 3px dashed rgba(255,236,210,.45); outline-offset: -8px; }
+.bd-cotton { background: radial-gradient(circle at 30% 30%, #FFFFFF 0 6px, transparent 7px) 0 0/34px 30px, radial-gradient(circle at 70% 70%, #ECE6DA 0 9px, transparent 10px) 0 0/40px 36px, #F7F4EE; }
+.bd-ground { left: -440px; top: -440px; width: 880px; height: 880px; border-radius: 50%; transform: rotateX(90deg); }
+.bd-ftree { clip-path: polygon(50% 0,72% 30%,62% 30%,82% 60%,68% 60%,94% 90%,56% 90%,56% 100%,44% 100%,44% 90%,6% 90%,32% 60%,18% 60%,38% 30%,28% 30%); }
+.bd-tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.bd-arch { clip-path: ellipse(50% 100% at 50% 100%); }
+.bd-winpat {
+  background: repeating-linear-gradient(90deg, rgba(255,211,110,.42) 0 6px, transparent 6px 14px);
+  -webkit-mask: repeating-linear-gradient(0deg, #000 0 8px, transparent 8px 16px);
+  mask: repeating-linear-gradient(0deg, #000 0 8px, transparent 8px 16px);
+}
+
+/* The drawers */
+.bd-cw { position: absolute; left: -20px; top: -23px; width: 40px; height: 46px; }
+.bd-cell { position: absolute; inset: 0; border-radius: 5px; background: #1E1610; }
+.bd-drawer { position: absolute; inset: 0; }
+.bd-df {
+  position: absolute; inset: 0; border-radius: 5px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Mountains of Christmas', serif; font-weight: 700; font-size: 26px; outline: 2px dashed; outline-offset: -5px;
+}
+.bd-df.is-shut { background-color: #2B3550; color: #C9D4F2; outline-color: rgba(201,212,242,.35); }
+.bd-df.is-open { background-color: #FFC85A; color: #6B3A10; outline-color: rgba(107,58,16,.4); box-shadow: 0 0 14px 2px rgba(255,200,90,.35); }
+.bd-df.is-today { background-color: #FFE9A8; color: #5A1E16; outline-color: rgba(90,30,22,.45); transform: translateZ(34px); box-shadow: 0 0 22px 6px rgba(255,211,110,.6); }
+.bd-side { position: absolute; background: #C9A57A; }
+.bd-side-top { left: 0; top: 0; width: 40px; height: 34px; transform-origin: top; transform: rotateX(90deg); }
+.bd-side-bottom { left: 0; top: 46px; width: 40px; height: 34px; transform-origin: top; transform: rotateX(90deg); background: #9C7A52; }
+.bd-side-left { left: 0; top: 0; width: 34px; height: 46px; transform-origin: left; transform: rotateY(-90deg); background: #B08C62; }
+.bd-side-right { left: 40px; top: 0; width: 34px; height: 46px; transform-origin: left; transform: rotateY(-90deg); background: #B08C62; }
+.bd-halo { position: absolute; left: -18px; top: -18px; width: 76px; height: 82px; border-radius: 50%; background: radial-gradient(rgba(255,211,110,.7), rgba(255,211,110,0) 70%); transform: translateZ(35px); }
+.bd-gift { position: absolute; left: 0; top: 0; transform: translate3d(20px, 0, 17px); }
+.bd-gf { position: absolute; left: -8px; top: -16px; width: 16px; height: 16px; background: linear-gradient(90deg, #C8312C 0 42%, #FFD36E 42% 58%, #C8312C 58%); }
+.bd-gf-front { transform: translateZ(8px); }
+.bd-gf-back { transform: translateZ(-8px) rotateY(180deg); }
+.bd-gf-left { transform: rotateY(-90deg) translateZ(8px); }
+.bd-gf-right { transform: rotateY(90deg) translateZ(8px); }
+.bd-gf-top {
+  position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; transform: translateY(-16px) rotateX(90deg);
+  background: linear-gradient(90deg, transparent 42%, #FFD36E 42% 58%, transparent 58%), linear-gradient(transparent 42%, #FFD36E 42% 58%, transparent 58%), #C8312C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-scene, .bd-mover, .bd-glow, .bd-hop { animation-play-state: paused; }
+}

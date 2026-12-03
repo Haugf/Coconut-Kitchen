@@ -14,8 +14,9 @@ type Config struct {
 	EventsToken string `json:"eventsToken"`
 	// Which page the mirror shows: "kitchen" (Coconut Kitchen),
 	// "terrain" (the first design), "haunted" (the Halloween party
-	// page, which never shows the calendar) or "park" (Central Park in
-	// the fall). Set it with `mirror style`, or park from the phone page.
+	// page, which never shows the calendar), "park" (Central Park in
+	// the fall) or "bedroom" (an always-on clock with a Manhattan advent
+	// calendar). Set it with `mirror style`, or from the phone page.
 	Style string `json:"style"`
 	// The PIN for the phone settings page. Until one is set the page stays
 	// locked. Set it on the Pi with `mirror pin`; never commit it.
@@ -26,7 +27,8 @@ type Config struct {
 	Transit *TransitConfig `json:"transit"`
 	// Optional; the minimap centres on Forest Av until home is set.
 	Map MapConfig `json:"map"`
-	// Optional; the screen sleeps 1:00 to 6:30 unless set.
+	// Optional; the screen sleeps 1:00 to 6:30 unless set, except on the
+	// bedroom page, which stays on (dimmed) all night unless set.
 	Sleep *SleepConfig `json:"sleep"`
 	// Optional; the kitchen page draws The Battery's tide unless set.
 	// An empty station turns the tide off.

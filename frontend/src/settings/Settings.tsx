@@ -300,6 +300,7 @@ export default function Settings() {
             ['terrain', 'Terrain'],
             ['haunted', 'Haunted'],
             ['park', 'Central Park'],
+            ['bedroom', 'Bedroom'],
           ].map(([id, label]) => (
             <button
               type="button"

@@ -207,10 +207,7 @@ func (s *settingsAPI) get(w http.ResponseWriter, r *http.Request) {
 		}
 		people = append(people, sp)
 	}
-	sleep := defaultSleep()
-	if s.cfg.Sleep != nil {
-		sleep = *s.cfg.Sleep
-	}
+	sleep := sleepFor(s.cfg)
 	_, wlopmErr := lookPath("wlopm")
 	writeJSON(w, http.StatusOK, map[string]any{
 		"people":        people,
@@ -287,8 +284,8 @@ func (s *settingsAPI) setStyle(w http.ResponseWriter, r *http.Request) {
 	if !decode(w, r, &req) {
 		return
 	}
-	if req.Style != "kitchen" && req.Style != "terrain" && req.Style != "haunted" && req.Style != "park" {
-		http.Error(w, "style must be kitchen, terrain, haunted or park", http.StatusBadRequest)
+	if req.Style != "kitchen" && req.Style != "terrain" && req.Style != "haunted" && req.Style != "park" && req.Style != "bedroom" {
+		http.Error(w, "style must be kitchen, terrain, haunted, park or bedroom", http.StatusBadRequest)
 		return
 	}
 	s.finish(w, s.change(func(raw map[string]any) error {
