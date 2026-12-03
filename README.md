@@ -27,7 +27,7 @@ Today drawn as a line, the tide behind it, the next trains, and notes from your 
 - **Messages from your phone.** `mirror say "Rice is done"`, or the phone page, puts a note on the screen for as long as you choose, and can say it out loud on your Google speaker.
 - **Your Google speaker, on screen.** What it's playing (a song, or the station when it's radio), and the timers you set by voice, counting down in the kitchen.
 - **A settings page, behind a PIN.** Anyone at home can fix their calendar link, switch the look, or set sleep hours from their phone.
-- **Four looks, one switch.** Coconut Kitchen, Terrain, the Haunted Coconut for Halloween parties, and Central Park in the fall, swapped with `mirror style` or from the phone.
+- **Five looks, one switch.** Coconut Kitchen, Terrain, the Haunted Coconut for Halloween parties, Central Park in the fall, and the Bedroom clock, swapped with `mirror style` or from the phone.
 - **Summon a monster.** On the Haunted page, tap a zombie, witch or red balloon on your phone (the settings page or the iPhone widget) and it crosses the screen right away.
 - **An iPhone app.** Today and Send to Mirror widgets on the Home and Lock Screen, a Summon widget for parties, and Siri: "Summon a visitor in Coconut Kitchen".
 - **Looks after itself.** It updates from GitHub within about two minutes of a merge, keeps the last good data when a source fails, sleeps overnight, and reports its own health.
@@ -176,6 +176,8 @@ gantt
 The first design, **Terrain** (the day as a ridge in a top band, with three acts), is still there. Switch with `mirror style terrain` and `mirror style kitchen`; the screen follows within a minute.
 
 ### The Haunted Coconut
+
+For the bedroom there's **Bedroom** (**Look › Bedroom** on the phone page): an always-on clock on black with the date, weather, the day's calendar, what the speaker is playing, the moon's phase and the latest note sent to the mirror, plus a felt-and-cotton Manhattan advent calendar in the corner. Its 24 windows are the drawers: opened days glow, today's slides out with a gift on it, and a train and two cabs go by. From 10 pm it turns a dim warm red, shows tomorrow, and nothing moves. It stays on all night unless a sleep window is set. `?day=12`, `?time=night` and `?calm` try another day, the night look, or a still city on one screen.
 
 For parties there's **the Haunted Coconut** (`mirror style haunted`, or **Look › Haunted** on the phone page): a starry night sky with gilt corners, the moon's phase, a countdown to midnight, what the speaker is playing, timers, the last trains home, and a small church on its hill along the bottom, with soft lightning every 20 to 60 seconds (`?calm` in the address turns it off). It never shows the calendar, and while it's on, the calendar's address on the mirror answers only the Pi itself, so guests on the Wi-Fi see nothing about anyone's week. `?style=haunted` previews it on a laptop without changing the mirror.
 

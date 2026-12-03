@@ -34,7 +34,8 @@ func main() {
 	}
 	trains := newTransit(transitCfg)
 	minimap := newMinimap(cfg.Map, trains)
-	sleep := newSleeper(cfg.Sleep)
+	sleepCfg := sleepFor(cfg)
+	sleep := newSleeper(&sleepCfg)
 	tidesCfg := defaultTides()
 	if cfg.Tides != nil {
 		tidesCfg = *cfg.Tides
